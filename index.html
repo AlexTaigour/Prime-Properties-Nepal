@@ -17,8 +17,8 @@
    accent #0369A1, neutral greys, Cinzel display serif +
    Josefin Sans body, wordmark "PRIME PROPERTIES" (teal "P"
    roofline carries the idea — Lesson 7).
-   Lessons 1/2/6 applied: token color system, optical alignment,
-   one focal point, headline = real offer, story order.
+   Lessons 1/2/6/13 applied: token color system, optical alignment,
+   one focal point, headline = real offer, story order, Skyline hero.
    ============================================================ */
 :root{
   /* Primary — teal, 50–900, 500 is the base */
@@ -31,6 +31,7 @@
   --neutral-300:#cbd5e1; --neutral-400:#94a3b8; --neutral-500:#64748b;
   --neutral-600:#475569; --neutral-700:#334155; --neutral-800:#1e293b;
   --neutral-900:#0f172a;
+  --cream:#FBF6EE; /* Skyline hero cream (Lesson 13) */
   /* Accent — professional blue, spent sparingly (CTA) */
   --accent-500:#0284c7; --accent-600:#0369a1; --accent-700:#075985;
   /* Semantic */
@@ -43,7 +44,6 @@
   --shadow:0 10px 30px rgba(15,23,42,.10);
   --shadow-lg:0 24px 60px rgba(15,23,42,.22);
   --max:1140px;
-  --header-h:66px;
   /* ---- Golden ratio (phi = 1.618) ---- */
   /* Type ladder from 16px body: 10 / 16 / 26 / 42 / 68 (each step x1.618).
      13px caption step = 8px x 1.618; 21px subhead step = 13px x 1.618. */
@@ -109,47 +109,51 @@ h2{font-size:clamp(var(--fs-h3),4vw,var(--fs-h2));margin:0 0 13px}
 .nav-cta{padding:8px 13px}
 
 /* ============================================================
-   IRIS HERO — scroll-driven iris reveal (YRT mechanics only)
-   No JS / reduced motion: a normal full-viewport photo hero,
-   headline + CTAs fully visible. JS adds .is-iris-ready:
-   section becomes 280svh, sticky frame, photo opens in a
-   circle growing from the headline's full-stop dot.
+   SKYLINE HERO — Lesson 13, pattern 10 (arch image + stats +
+   testimonial in the hero). Static hero: no pin, no clip-path,
+   no JS needed to render — the headline prints exactly once
+   and nothing can flash before JS runs. Cream background,
+   arch-shaped house photo centre, headline left, testimonial
+   + stats right. Proportions: headline and arch columns equal
+   (1.25fr), side column 1fr; the arch image itself is 1:1.618.
    ============================================================ */
-.iris-hero{position:relative;min-height:100svh;background:linear-gradient(135deg,var(--primary-900) 0%,var(--primary-800) 55%,var(--primary-700) 100%);color:#fff;overflow:hidden}
-.iris-hero-sticky{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center}
-.iris-copy{position:relative;z-index:2;max-width:var(--max);margin:0 auto;padding:89px 21px 89px;width:100%}
-.iris-copy .eyebrow{color:var(--primary-300)}
-.iris-copy h1{font-size:clamp(var(--fs-h2),6vw,var(--fs-h1));color:#fff;max-width:705px;margin:21px 0 21px}
-.iris-copy h1 em{font-style:italic;color:var(--primary-300)}
-.iris-point{color:var(--primary-300);display:inline-block}
-.iris-copy p.lede{color:var(--primary-100);font-size:var(--fs-sub);max-width:436px;margin-bottom:34px}
-.hero-actions{display:flex;gap:13px;flex-wrap:wrap}
-.hero-note{margin-top:13px;font-size:var(--fs-caption);color:var(--primary-200)}
-.iris-image-layer{position:absolute;inset:0;z-index:3;overflow:hidden}
-.iris-image-layer img{width:100%;height:100%;object-fit:cover;object-position:center 35%;transform:scale(1.28)}
-.iris-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(19,78,74,.18) 0%,rgba(19,78,74,.10) 45%,rgba(15,23,42,.72) 100%)}
-.iris-photo-headline{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:0 21px 89px;max-width:var(--max);margin:0 auto}
-.iris-photo-headline h2{color:#fff;font-size:clamp(var(--fs-h3),5vw,var(--fs-h2));max-width:705px}
-.iris-photo-headline h2 em{font-style:italic;color:var(--primary-300)}
-.iris-outro{position:absolute;left:0;right:0;bottom:0;z-index:4;padding:0 21px 55px;max-width:var(--max);margin:0 auto;opacity:0;visibility:hidden}
-.iris-outro h2{color:#fff;font-size:clamp(var(--fs-h3),4.4vw,var(--fs-h2));max-width:705px}
-.iris-outro p{color:var(--primary-100);margin:13px 0 21px;max-width:436px}
-.iris-outro .quiet-link{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px}
-.iris-scroll-hint{position:absolute;left:50%;bottom:21px;transform:translateX(-50%);z-index:5;display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--primary-100);font-size:var(--fs-micro);font-weight:700;letter-spacing:.22em;text-transform:uppercase}
-.iris-scroll-hint .chev{width:21px;height:21px;border-right:2px solid var(--primary-300);border-bottom:2px solid var(--primary-300);transform:rotate(45deg);animation:bob 1.8s ease-in-out infinite}
+.sky-hero{position:relative;background:var(--cream);color:var(--primary-900);overflow:hidden}
+.sky-grid{display:grid;grid-template-columns:1.25fr 1.25fr 1fr;gap:34px;align-items:center;max-width:var(--max);margin:0 auto;padding:55px 21px 89px}
+.sky-copy .eyebrow{color:var(--primary-700)}
+.sky-copy h1{font-size:clamp(var(--fs-h2),6vw,var(--fs-h1));color:var(--primary-900);margin:21px 0 21px}
+.sky-copy h1 em{font-style:italic;color:var(--primary-700)}
+.sky-copy p.lede{color:var(--neutral-600);font-size:var(--fs-sub);max-width:436px;margin-bottom:34px}
+.sky-actions{display:flex;gap:13px;flex-wrap:wrap;align-items:center}
+.sky-emi-link{color:var(--primary-700);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.sky-emi-link:hover{color:var(--primary-800)}
+.sky-note{margin-top:21px;font-size:var(--fs-caption);color:var(--neutral-600)}
+.sky-thumbs{display:flex;align-items:center;margin-top:21px}
+.sky-thumbs .thumb{width:34px;height:34px;border-radius:50%;overflow:hidden;border:2px solid #fff;box-shadow:0 2px 8px rgba(15,23,42,.25);margin-left:-8px;flex:none}
+.sky-thumbs .thumb:first-child{margin-left:0}
+.sky-thumbs .thumb img{width:100%;height:100%;object-fit:cover}
+.sky-thumbs a{margin-left:13px;font-size:var(--fs-caption);font-weight:700;color:var(--primary-700)}
+.sky-arch{position:relative;max-width:360px;margin:0 auto;width:100%}
+/* height:auto beats the img height="1280" presentational hint, so aspect-ratio applies */
+.sky-arch img{width:100%;height:auto;aspect-ratio:1/1.618;max-height:620px;object-fit:cover;object-position:center 35%;border-radius:999px 999px 21px 21px;box-shadow:var(--shadow-lg)}
+.sky-arch-btn{position:absolute;right:-13px;bottom:34px;width:55px;height:55px;border-radius:50%;background:var(--primary-700);color:#fff;display:flex;align-items:center;justify-content:center;font-size:var(--fs-h3);line-height:1;box-shadow:0 8px 24px rgba(15,118,110,.45);border:2px solid #fff}
+.sky-arch-btn:hover{background:var(--primary-800);text-decoration:none}
+.sky-side{display:flex;flex-direction:column;gap:34px}
+.sky-quote{background:#fff;border:1px solid var(--primary-200);border-radius:var(--radius);padding:21px;box-shadow:var(--shadow)}
+.sky-quote .stars{color:var(--warning-500);letter-spacing:.15em;font-size:1rem}
+.sky-quote blockquote{font-family:var(--font-display);font-size:var(--fs-body);line-height:1.45;color:var(--primary-900);margin:8px 0 13px}
+.sky-quote figcaption{font-size:var(--fs-caption);color:var(--neutral-600)}
+.sky-quote figcaption b{color:var(--primary-800)}
+.sky-stats{display:flex;gap:34px}
+.sky-side .sky-thumbs{margin-top:0}
+.sky-stat b{display:block;font-family:var(--font-display);font-size:clamp(var(--fs-h3),4vw,var(--fs-h2));color:var(--primary-700);font-variant-numeric:tabular-nums}
+.sky-stat span{font-size:var(--fs-caption);color:var(--neutral-600)}
+.sky-scroll-hint{position:absolute;left:50%;bottom:21px;transform:translateX(-50%);z-index:5;display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--primary-700);font-size:var(--fs-micro);font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+.sky-scroll-hint .chev{width:21px;height:21px;border-right:2px solid var(--primary-700);border-bottom:2px solid var(--primary-700);transform:rotate(45deg);animation:bob 1.8s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:rotate(45deg) translate(0,0)}50%{transform:rotate(45deg) translate(4px,4px)}}
-/* Iris-ready state (JS only) */
-.iris-hero.is-iris-ready{height:280svh;min-height:0}
-.iris-hero.is-iris-ready .iris-hero-sticky{position:sticky;top:var(--header-h);height:calc(100svh - var(--header-h));overflow:hidden}
-.iris-hero.is-iris-ready .iris-image-layer{clip-path:circle(0px at 50% 50%)}
-.iris-hero.is-iris-ready .iris-outro{visibility:visible}
+/* .hero-actions is kept: the final CTA still uses it */
+.hero-actions{display:flex;gap:13px;flex-wrap:wrap}
 
-/* ---------- Proof stats — number tickers ---------- */
-.proof{background:#fff;border-bottom:1px solid var(--primary-200)}
-.proof-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:21px;padding:34px 21px;text-align:center}
-.proof b{display:block;font-family:var(--font-display);font-size:clamp(var(--fs-h3),4vw,var(--fs-h2));color:var(--primary-700)}
-.proof span{font-size:var(--fs-caption);color:var(--neutral-600)}
-.proof-note{text-align:center;font-size:var(--fs-caption);color:var(--neutral-500);padding:0 21px 21px}
+
 
 /* ---------- Marquee strip ---------- */
 @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
@@ -208,21 +212,7 @@ h2{font-size:clamp(var(--fs-h3),4vw,var(--fs-h2));margin:0 0 13px}
 .bento-wide{grid-column:span 2;padding:0}
 .bento-ico{width:34px;height:34px;border-radius:13px;background:var(--primary-50);border:1px solid var(--primary-100);color:var(--primary-700);font-size:var(--fs-sub);font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:auto}
 
-/* ---------- 3D glass card ---------- */
-.three-card{position:relative;border-radius:var(--radius-lg);overflow:hidden;background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(14px) saturate(1.4);box-shadow:var(--shadow-lg);min-height:407px}
-.three-card canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;cursor:grab;touch-action:none}
-.three-card canvas:active{cursor:grabbing}
-.three-card .tag3d{position:absolute;left:13px;top:13px;z-index:3;background:rgba(19,78,74,.78);border:1px solid rgba(255,255,255,.22);color:var(--primary-100);font-size:var(--fs-micro);font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:8px 13px;border-radius:999px}
-.three-card .hint{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:13px 21px;background:linear-gradient(0deg,rgba(15,23,42,.85),transparent);font-size:var(--fs-caption);color:var(--primary-100)}
-.three-card .hint b{color:#fff}
-.three-card .fallback{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:21px;color:var(--primary-100);z-index:2}
-.three-card .fallback .glyph{font-size:var(--fs-h2)}
-.three-grid{display:grid;grid-template-columns:1fr 1.618fr;gap:34px;align-items:center}
-.three-grid h2{margin:8px 0 13px}
-.three-list{list-style:none;margin:21px 0 0;display:grid;gap:13px}
-.three-list li{position:relative;padding-left:34px;color:var(--neutral-600)}
-.three-list li::before{content:"\2713";position:absolute;left:0;top:1px;width:21px;height:21px;border-radius:50%;background:var(--primary-700);color:#fff;font-weight:800;font-size:var(--fs-caption);display:flex;align-items:center;justify-content:center}
-.three-list b{color:var(--primary-900)}
+
 
 /* ---------- How it works ---------- */
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:21px;margin-top:34px}
@@ -292,16 +282,7 @@ h2{font-size:clamp(var(--fs-h3),4vw,var(--fs-h2));margin:0 0 13px}
 .field-error.show{display:block}
 input.invalid,select.invalid{border-color:var(--error-500)!important;outline:3px solid var(--error-100)!important}
 
-/* ---------- Contact / map ---------- */
-.contact-grid{display:grid;grid-template-columns:1.618fr 1fr;gap:34px;align-items:center}
-.contact-list{list-style:none;margin-top:21px;display:grid;gap:13px}
-.contact-list li{color:var(--neutral-600)}
-.contact-list b{color:var(--primary-900);display:inline-block;min-width:89px}
-.map-card{position:relative;border-radius:var(--radius-lg);overflow:hidden;background:linear-gradient(140deg,var(--primary-100),var(--primary-200));min-height:251px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:34px;box-shadow:var(--shadow)}
-.map-card::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(15,118,110,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(15,118,110,.14) 1px,transparent 1px);background-size:34px 34px}
-.map-pin{position:relative;font-size:var(--fs-h2);color:var(--primary-700)}
-.map-label{position:relative;margin-top:8px;color:var(--primary-900)}
-.map-note{position:relative;margin-top:8px;font-size:var(--fs-caption);color:var(--neutral-600)}
+
 
 /* ---------- Final CTA / footer ---------- */
 .final-cta{background:var(--primary-900);color:#fff;padding:89px 0;text-align:center}
@@ -398,13 +379,12 @@ section[id]{scroll-margin-top:84px}
   .bento{grid-template-columns:repeat(2,1fr);grid-auto-rows:170px}
   .bento-big{grid-column:span 2;grid-row:span 2}
   .bento-wide{grid-column:span 2}
-  .three-grid{grid-template-columns:1fr;gap:34px}
+  .sky-grid{grid-template-columns:1fr;gap:34px;padding:34px 21px 55px}
+  .sky-arch img{aspect-ratio:4/5;max-height:520px;height:auto}
+  .sky-side{gap:21px}
 }
 @media (max-width:768px){
-  .iris-copy{padding:55px 21px 55px}
-  .iris-photo-headline{padding-bottom:144px}
-  .iris-scroll-hint{display:none}
-  .proof-grid{grid-template-columns:repeat(2,1fr)}
+  .sky-scroll-hint{display:none}
   .emi-grid{grid-template-columns:1fr}
   .contact-grid{grid-template-columns:1fr}
   .nav-links{display:none}
@@ -467,47 +447,43 @@ section[id]{scroll-margin-top:84px}
 
 <main id="top">
 
-<!-- ================= IRIS HERO ================= -->
-<section class="iris-hero" id="irisHero" data-iris-scroll aria-labelledby="hero-title">
-  <div class="iris-hero-sticky" id="irisSticky">
-    <div class="iris-copy" id="irisCopy">
+<!-- ================= SKYLINE HERO (Lesson 13, pattern 10) ================= -->
+<section class="sky-hero" id="skyHero" aria-labelledby="hero-title">
+  <div class="sky-grid">
+    <div class="sky-copy">
       <p class="eyebrow">Real estate &middot; Janakpur, Nepal</p>
-      <h1 id="hero-title">Find a home in Janakpur <em>you can actually afford</em><span class="iris-point" id="irisPoint">.</span></h1>
+      <h1 id="hero-title">Find a home in Janakpur <em>you can actually afford</em>.</h1>
       <p class="lede">Houses, land and apartments across Janakpur — checked in person, priced in plain NPR, and shown to you before anyone else.</p>
-      <div class="hero-actions">
+      <div class="sky-actions">
         <a class="btn btn-solid" href="#listings">Browse listings</a>
-        <a class="btn btn-ghost" href="#enquiry">Book a free visit</a>
+        <a class="sky-emi-link" href="#emi">Check my EMI first &rarr;</a>
       </div>
-      <p class="hero-note">No hidden charges. No pressure to buy. Demo site — all prices shown are samples.</p>
+      <p class="sky-note">9 years serving Janakpur &middot; No fee to browse or visit &middot; Demo site — all prices shown are samples.</p>
     </div>
-    <div class="iris-image-layer" id="irisLayer" aria-hidden="true">
-      <img class="iris-photo" id="irisPhoto" src="img/hero.jpg" alt="" fetchpriority="high">
-      <div class="iris-shade" aria-hidden="true"></div>
-      <div class="iris-photo-headline" id="irisPhotoHeadline">
-        <h2>Find a home in Janakpur <em>you can actually afford.</em></h2>
+    <div class="sky-arch">
+      <img src="img/hero.jpg" alt="Modern two-storey family house at dusk, warm lights in the windows" fetchpriority="high" width="1920" height="1280">
+      <a class="sky-arch-btn" href="#listings" aria-label="Browse listings">&#8599;</a>
+    </div>
+    <div class="sky-side">
+      <figure class="sky-quote">
+        <span class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+        <blockquote>&ldquo;I was buying land from abroad. They sent videos of the plot, the papers and the road — everything, before I paid a rupee.&rdquo;</blockquote>
+        <figcaption><b>Anita Sah</b> &middot; bought land in Mujeliya</figcaption>
+      </figure>
+      <div class="sky-stats">
+        <div class="sky-stat"><b>120+</b><span>properties listed</span></div>
+        <div class="sky-stat"><b>85</b><span>families moved in</span></div>
+      </div>
+      <div class="sky-thumbs">
+        <span class="thumb"><img src="img/living-room.jpg" alt="" loading="lazy" width="1920" height="1280"></span>
+        <span class="thumb"><img src="img/kitchen.jpg" alt="" loading="lazy" width="1920" height="1280"></span>
+        <span class="thumb"><img src="img/bedroom.jpg" alt="" loading="lazy" width="1920" height="1280"></span>
+        <span class="thumb"><img src="img/villa.jpg" alt="" loading="lazy" width="1920" height="1280"></span>
+        <a href="#inside">See inside the homes &rarr;</a>
       </div>
     </div>
-    <div class="iris-outro" id="irisOutro" aria-hidden="true">
-      <h2>Your keys are closer than you think.</h2>
-      <p>Pick a listing, check your EMI in seconds, and book a free visit — daylight, documents and neighbourhood included.</p>
-      <div class="hero-actions">
-        <a class="btn btn-solid" href="#listings" tabindex="-1">See the listings</a>
-        <a class="quiet-link" href="#emi" tabindex="-1">Check my EMI first &rarr;</a>
-      </div>
-    </div>
-    <div class="iris-scroll-hint" id="irisHint" aria-hidden="true"><span>Scroll</span><span class="chev"></span></div>
   </div>
-</section>
-
-<!-- ================= PROOF ================= -->
-<section class="proof" aria-label="Why people trust us">
-  <div class="wrap proof-grid">
-    <div><b><span class="ticker" data-target="120" data-decimals="0">0</span>+</b><span>properties listed</span></div>
-    <div><b><span class="ticker" data-target="85" data-decimals="0">0</span></b><span>families moved in</span></div>
-    <div><b><span class="ticker" data-target="9" data-decimals="0">0</span> yrs</b><span>serving Janakpur</span></div>
-    <div><b>0 NPR</b><span>fee to browse &amp; visit</span></div>
-  </div>
-  <p class="proof-note">Sample figures for this demo design — the business confirms its real numbers before publishing.</p>
+  <div class="sky-scroll-hint" id="skyHint" aria-hidden="true"><span>Scroll</span><span class="chev"></span></div>
 </section>
 
 <!-- ================= FEATURED — WARP CAROUSEL ================= -->
@@ -731,32 +707,6 @@ section[id]{scroll-margin-top:84px}
   </div>
 </section>
 
-<!-- ================= 3D HOUSE ================= -->
-<section class="section" id="tour3d" aria-labelledby="tour3d-title">
-  <div class="wrap">
-    <div class="three-grid">
-      <div class="reveal">
-        <p class="eyebrow">Walk around it first</p>
-        <h2 id="tour3d-title">A sample home, in 3D.</h2>
-        <p class="lead">Drag the model to look around a typical Janakpur family house — two floors, a gabled roof, a garden and room to grow.</p>
-        <ul class="three-list">
-          <li><b>Two floors, 4 bedrooms</b> — the layout of our most-visited sample house.</li>
-          <li><b>Gabled roof + terrace</b> — built for the Terai sun and the monsoon rain.</li>
-          <li><b>Garden in front</b> — a small green space for the kids and the plants.</li>
-        </ul>
-      </div>
-      <div class="three-card reveal" id="house3d" aria-label="Interactive 3D model of a sample family house — drag to rotate">
-        <span class="tag3d">Live 3D &middot; drag to explore</span>
-        <div class="fallback" id="house3dFallback">
-          <span class="glyph" aria-hidden="true">&#8962;</span>
-          <p><b>Sample house — interactive 3D</b><br>Loading the 3D scene. If it does not appear, your connection blocked the 3D library.</p>
-        </div>
-        <div class="hint"><span><b>Sample family house</b> &middot; 2 floors, garden</span><span>Drag &middot; Scroll to zoom</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ================= HOW IT WORKS ================= -->
 <section class="section" id="how" style="background:#fff;border-top:1px solid var(--primary-200);border-bottom:1px solid var(--primary-200)" aria-labelledby="how-title">
   <div class="wrap">
@@ -807,7 +757,7 @@ section[id]{scroll-margin-top:84px}
   <div class="t-marquee" aria-label="Buyer testimonial marquee">
     <div class="t-track" id="tTrack">
       <figure class="t-card"><span class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><blockquote>&ldquo;They showed us three houses in one morning and told us honestly which one had a water problem. We bought the other one.&rdquo;</blockquote><figcaption><b>Ramesh &amp; Sunita Yadav</b> &middot; bought a house in Ramanand Chowk</figcaption></figure>
-      <figure class="t-card"><span class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><blockquote>&ldquo;I was buying land from abroad. They sent videos of the plot, the papers and the road — everything, before I paid a rupee.&rdquo;</blockquote><figcaption><b>Anita Sah</b> &middot; bought land in Mujeliya</figcaption></figure>
+      <figure class="t-card"><span class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><blockquote>&ldquo;Two weekends, four visits, and we had the keys. They knew every lane in Janakpur — and which ones flood.&rdquo;</blockquote><figcaption><b>Prakash &amp; Mina Sah</b> &middot; bought a house in Ward 14</figcaption></figure>
       <figure class="t-card"><span class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><blockquote>&ldquo;The EMI number they showed me on the first call was the number the bank gave me later. No surprises at all.&rdquo;</blockquote><figcaption><b>Bikash Jha</b> &middot; bought a 3BHK near Janaki Mandir</figcaption></figure>
     </div>
   </div>
@@ -928,29 +878,6 @@ section[id]{scroll-margin-top:84px}
   </div>
 </section>
 
-<!-- ================= CONTACT / MAP ================= -->
-<section class="section" id="contactSection" aria-label="Contact and location" style="padding-top:21px">
-  <div class="wrap">
-    <div class="contact-grid">
-      <div class="reveal">
-        <p class="eyebrow">Find us</p>
-        <h2 style="margin:8px 0 13px">In the heart of Janakpur.</h2>
-        <p style="color:var(--neutral-600)">Our office is at Ramanand Chowk — walk in, or call first and we will have a shortlist ready when you arrive.</p>
-        <ul class="contact-list">
-          <li><b>Phone</b> <a href="tel:98XXXXXXXX">98XXXXXXXX</a> <span class="sample-tag">Sample</span></li>
-          <li><b>Hours</b> <span class="sample-tag">Call to confirm</span></li>
-          <li><b>Address</b> Ramanand Chowk, Janakpurdham, Dhanusha, Nepal</li>
-        </ul>
-      </div>
-      <div class="map-card reveal" aria-label="Stylised map — Ramanand Chowk, Janakpur">
-        <div class="map-pin" aria-hidden="true">&#9873;</div>
-        <p class="map-label"><b>Prime Properties Nepal</b><br>Ramanand Chowk, Janakpurdham</p>
-        <p class="map-note">Map is illustrative — the business confirms its exact pin before publishing.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ================= FINAL CTA ================= -->
 <section class="final-cta" aria-label="Enquire now">
   <div class="wrap reveal">
@@ -1002,23 +929,12 @@ section[id]{scroll-margin-top:84px}
   <a class="m-book" href="#enquiry">Enquire now</a>
 </div>
 
-<script type="importmap">
-{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}
-</script>
 <script>
 (function(){
   "use strict";
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   function clamp(v,a,b){ return Math.min(b, Math.max(a, v)); }
-  function smooth(t){ return t*t*(3-2*t); }
 
-  /* ---------- Header height -> iris sticky offset ---------- */
-  var header = document.getElementById("siteHeader");
-  function setHeaderH(){
-    document.documentElement.style.setProperty("--header-h", (header.offsetHeight || 66) + "px");
-  }
-  setHeaderH();
-  window.addEventListener("resize", setHeaderH);
 
   /* ---------- Mobile nav ---------- */
   var menuBtn = document.getElementById("menuBtn"), mnav = document.getElementById("mobileNav");
@@ -1041,93 +957,28 @@ section[id]{scroll-margin-top:84px}
     revealEls.forEach(function(el){ io.observe(el); });
   }
 
-  /* ---------- Number tickers ---------- */
-  function animateTicker(el){
-    var target = parseFloat(el.getAttribute("data-target"));
-    var decimals = parseInt(el.getAttribute("data-decimals") || "0", 10);
-    if (reduceMotion) { el.textContent = target.toLocaleString("en-IN", {minimumFractionDigits:decimals, maximumFractionDigits:decimals}); return; }
-    var start = null, dur = 1600;
-    function step(ts){
-      if (!start) start = ts;
-      var p = Math.min((ts - start) / dur, 1);
-      var eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = (target * eased).toLocaleString("en-IN", {minimumFractionDigits:decimals, maximumFractionDigits:decimals});
-      if (p < 1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-  }
-  var tickers = document.querySelectorAll(".ticker");
-  if ("IntersectionObserver" in window) {
-    var tio = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){ if (e.isIntersecting) { animateTicker(e.target); tio.unobserve(e.target); } });
-    }, {threshold:.5});
-    tickers.forEach(function(el){ tio.observe(el); });
-  } else { tickers.forEach(animateTicker); }
+
 
   /* ---------- Testimonial marquee: duplicate for seamless loop ---------- */
   var tt = document.getElementById("tTrack");
   if (tt) { tt.innerHTML += tt.innerHTML; }
 
   /* ============================================================
-     IRIS HERO — scroll-driven circle reveal from the headline dot
+     SKYLINE HERO — scroll hint fades within the first 25% of
+     the hero scroll. The hero itself is static: no pin, no
+     clip-path, nothing to flash before JS runs.
      ============================================================ */
-  var hero = document.getElementById("irisHero"),
-      sticky = document.getElementById("irisSticky"),
-      layer = document.getElementById("irisLayer"),
-      photo = document.getElementById("irisPhoto"),
-      copy = document.getElementById("irisCopy"),
-      dot = document.getElementById("irisPoint"),
-      photoHeadline = document.getElementById("irisPhotoHeadline"),
-      outro = document.getElementById("irisOutro"),
-      hint = document.getElementById("irisHint");
-  var irisOn = false;
-  function setOutroVisible(v){
-    outro.setAttribute("aria-hidden", v ? "false" : "true");
-    outro.querySelectorAll("a").forEach(function(a){ a.tabIndex = v ? 0 : -1; });
-  }
-  function irisFrame(){
-    if (!irisOn) return;
-    var rect = hero.getBoundingClientRect();
-    var total = hero.offsetHeight - window.innerHeight;
-    var progress = total > 0 ? clamp(-rect.top / total, 0, 1) : 1;
-    var opening = clamp(progress / 0.88, 0, 1);
-    var e = smooth(opening);
-    var fr = sticky.getBoundingClientRect();
-    var dr = dot.getBoundingClientRect();
-    var cx0 = dr.left + dr.width / 2 - fr.left;
-    var cy0 = dr.top + dr.height / 2 - fr.top;
-    var cx = cx0 + (fr.width / 2 - cx0) * e;
-    var cy = cy0 + (fr.height / 2 - cy0) * e;
-    var startR = Math.max(dr.width, dr.height) / 2 + 2;
-    var endR = Math.hypot(fr.width / 2, fr.height / 2) + 2;
-    var radius = startR + (endR - startR) * e;
-    layer.style.clipPath = "circle(" + radius.toFixed(1) + "px at " + cx.toFixed(1) + "px " + cy.toFixed(1) + "px)";
-    photo.style.transform = "scale(" + (1.28 - 0.28 * e).toFixed(3) + ")";
-    copy.style.opacity = (1 - smooth(clamp((progress - 0.3) / 0.4, 0, 1))).toFixed(3);
-    photoHeadline.style.opacity = (1 - smooth(clamp((progress - 0.2) / 0.35, 0, 1))).toFixed(3);
-    hint.style.opacity = clamp(1 - progress * 4, 0, 1).toFixed(3);
-    var o = smooth(clamp((progress - 0.84) / 0.12, 0, 1));
-    outro.style.opacity = o.toFixed(3);
-    outro.style.visibility = o > 0 ? "visible" : "hidden";
-    setOutroVisible(o > 0.5);
-  }
-  var irisTicking = false;
-  function irisScroll(){
-    if (!irisTicking) {
-      irisTicking = true;
-      requestAnimationFrame(function(){ irisTicking = false; irisFrame(); });
-    }
+  var skyHero = document.getElementById("skyHero"),
+      skyHint = document.getElementById("skyHint");
+  function skyHintFade(){
+    if (!skyHero || !skyHint) return;
+    var p = clamp(window.scrollY / (skyHero.offsetHeight * 0.25), 0, 1);
+    skyHint.style.opacity = (1 - p).toFixed(3);
   }
   if (!reduceMotion) {
-    hero.classList.add("is-iris-ready");
-    irisOn = true;
-    setOutroVisible(false);
-    window.addEventListener("scroll", irisScroll, {passive:true});
-    window.addEventListener("resize", irisFrame);
-    irisFrame();
-  } else {
-    layer.style.clipPath = "none";
-    photo.style.transform = "scale(1)";
+    window.addEventListener("scroll", skyHintFade, {passive:true});
+    window.addEventListener("resize", skyHintFade);
+    skyHintFade();
   }
 
   /* ============================================================
@@ -1499,166 +1350,6 @@ section[id]{scroll-margin-top:84px}
     [name,phone,msg].forEach(function(el){ el.classList.remove("invalid"); });
   });
 
-  /* ============================================================
-     THREE.JS — sample family house (real interactive 3D)
-     Box body + prism (gable) roof + windows + door + garden,
-     teal/blue materials, drag to rotate, scroll to zoom.
-     ============================================================ */
-  var container = document.getElementById("house3d");
-  var fallback = document.getElementById("house3dFallback");
-  function showFallback(msg){
-    if (fallback) { fallback.querySelector("p").innerHTML = "<b>Sample house — interactive 3D</b><br>" + msg; fallback.style.display = "flex"; }
-  }
-  function prismRoof(THREE, w, h, d, mat){
-    var shape = new THREE.Shape();
-    shape.moveTo(-w/2, 0); shape.lineTo(w/2, 0); shape.lineTo(0, h); shape.closePath();
-    var geo = new THREE.ExtrudeGeometry(shape, {depth:d, bevelEnabled:false});
-    geo.translate(0, 0, -d/2);
-    return new THREE.Mesh(geo, mat);
-  }
-  function initThree(THREE){
-    try {
-      var w = container.clientWidth, h = container.clientHeight;
-      var renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      renderer.setSize(w, h);
-      renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.1;
-      container.appendChild(renderer.domElement);
-      var scene = new THREE.Scene();
-      var camera = new THREE.PerspectiveCamera(42, w / h, 0.1, 100);
-      camera.position.set(4.6, 3.2, 7.2);
-      camera.lookAt(0, 1.1, 0);
-
-      var teal = new THREE.MeshStandardMaterial({color:0x0F766E, metalness:0.15, roughness:0.7});
-      var tealLight = new THREE.MeshStandardMaterial({color:0x14B8A6, metalness:0.2, roughness:0.55});
-      var blue = new THREE.MeshStandardMaterial({color:0x0369A1, metalness:0.3, roughness:0.5});
-      var cream = new THREE.MeshStandardMaterial({color:0xF1F5F9, metalness:0.05, roughness:0.85});
-      var roofMat = new THREE.MeshStandardMaterial({color:0x134E4A, metalness:0.25, roughness:0.6});
-      var glassMat = new THREE.MeshStandardMaterial({color:0x99F6E4, metalness:0.4, roughness:0.15, emissive:0x2DD4BF, emissiveIntensity:0.35});
-      var woodMat = new THREE.MeshStandardMaterial({color:0x8B5E34, metalness:0.05, roughness:0.8});
-      var leafMat = new THREE.MeshStandardMaterial({color:0x15803D, metalness:0.05, roughness:0.9});
-      var trunkMat = new THREE.MeshStandardMaterial({color:0x7C4A06, metalness:0.05, roughness:0.9});
-      var group = new THREE.Group();
-
-      /* Ground + garden */
-      var ground = new THREE.Mesh(new THREE.CircleGeometry(3.4, 48), new THREE.MeshStandardMaterial({color:0x86A860, metalness:0, roughness:1}));
-      ground.rotation.x = -Math.PI/2; ground.position.y = -0.02; group.add(ground);
-      var path = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.04, 2.2), new THREE.MeshStandardMaterial({color:0xD5CFC2, roughness:1}));
-      path.position.set(0, 0.02, 2.4); group.add(path);
-
-      /* Ground floor + first floor (teal + cream) */
-      var floor1 = new THREE.Mesh(new THREE.BoxGeometry(3.2, 1.5, 2.6), cream);
-      floor1.position.y = 0.75; group.add(floor1);
-      var band = new THREE.Mesh(new THREE.BoxGeometry(3.3, 0.16, 2.7), teal);
-      band.position.y = 1.55; group.add(band);
-      var floor2 = new THREE.Mesh(new THREE.BoxGeometry(2.8, 1.35, 2.3), teal);
-      floor2.position.y = 2.3; group.add(floor2);
-      /* Gable prism roof */
-      var roof = prismRoof(THREE, 3.1, 0.95, 2.6, roofMat);
-      roof.position.y = 2.98; group.add(roof);
-      /* Terrace slab + railing on the side */
-      var terrace = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.1, 2.3), blue);
-      terrace.position.set(1.95, 1.62, 0); group.add(terrace);
-
-      /* Windows (warm glass) + door */
-      function win(x,y,z,ry){
-        var m = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.7, 0.06), glassMat);
-        m.position.set(x,y,z); m.rotation.y = ry; group.add(m);
-        var fr = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.8, 0.03), woodMat);
-        fr.position.set(x,y,z); fr.rotation.y = ry; fr.translateZ(-0.02); group.add(fr);
-      }
-      win(-0.9, 0.85, 1.32, 0); win(0.9, 0.85, 1.32, 0);
-      win(-0.8, 2.35, 1.18, 0); win(0.8, 2.35, 1.18, 0);
-      win(1.62, 0.85, 0.5, Math.PI/2); win(-1.62, 0.85, -0.5, -Math.PI/2);
-      var door = new THREE.Mesh(new THREE.BoxGeometry(0.62, 1.05, 0.08), woodMat);
-      door.position.set(0, 0.52, 1.32); group.add(door);
-      var step = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.12, 0.4), new THREE.MeshStandardMaterial({color:0xCBD5E1, roughness:0.9}));
-      step.position.set(0, 0.06, 1.5); group.add(step);
-
-      /* Garden: two trees + shrubs */
-      function tree(x,z,s){
-        var trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.07*s, 0.09*s, 0.7*s, 10), trunkMat);
-        trunk.position.set(x, 0.35*s, z); group.add(trunk);
-        var crown = new THREE.Mesh(new THREE.ConeGeometry(0.5*s, 1.1*s, 12), leafMat);
-        crown.position.set(x, 1.2*s, z); group.add(crown);
-      }
-      tree(-2.1, 1.4, 1); tree(2.2, -1.2, 0.8);
-      [-1.6, 1.5].forEach(function(x){
-        var bush = new THREE.Mesh(new THREE.SphereGeometry(0.28, 16, 12), leafMat);
-        bush.position.set(x, 0.22, 1.5); bush.scale.y = 0.75; group.add(bush);
-      });
-
-      group.position.y = -0.4;
-      scene.add(group);
-
-      /* Particles (pollen / dust in the light) */
-      var pGeo = new THREE.BufferGeometry();
-      var pCount = 160, pos = new Float32Array(pCount * 3);
-      for (var i = 0; i < pCount; i++) {
-        pos[i*3] = (Math.random() - 0.5) * 8;
-        pos[i*3+1] = (Math.random() - 0.5) * 4.5;
-        pos[i*3+2] = (Math.random() - 0.5) * 4;
-      }
-      pGeo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-      var dust = new THREE.Points(pGeo, new THREE.PointsMaterial({color:0x5EEAD4, size:0.05, transparent:true, opacity:0.8}));
-      scene.add(dust);
-
-      scene.add(new THREE.AmbientLight(0xffffff, 0.55));
-      var key = new THREE.DirectionalLight(0xFFE6A3, 1.7); key.position.set(4, 6, 5); scene.add(key);
-      var rim = new THREE.DirectionalLight(0x0284C7, 0.9); rim.position.set(-5, 3, -4); scene.add(rim);
-      var glow = new THREE.PointLight(0x14B8A6, 10, 12); glow.position.set(0, 2.5, 3); scene.add(glow);
-
-      var targetRX = 0.06, targetRY = 0.5, curRX = 0.06, curRY = 0.5, dragging = false, px = 0, py = 0;
-      container.addEventListener("pointerdown", function(e){ dragging = true; px = e.clientX; py = e.clientY; container.setPointerCapture(e.pointerId); });
-      container.addEventListener("pointermove", function(e){
-        if (!dragging) return;
-        targetRY += (e.clientX - px) * 0.008;
-        targetRX = Math.max(-0.2, Math.min(0.5, targetRX + (e.clientY - py) * 0.005));
-        px = e.clientX; py = e.clientY;
-      });
-      var endDrag = function(){ dragging = false; };
-      container.addEventListener("pointerup", endDrag);
-      container.addEventListener("pointercancel", endDrag);
-      container.addEventListener("wheel", function(e){ e.preventDefault(); camera.position.z = Math.max(5.4, Math.min(11, camera.position.z + e.deltaY * 0.005)); }, {passive:false});
-
-      var clock = new THREE.Clock();
-      function tick(){
-        requestAnimationFrame(tick);
-        var t = clock.getElapsedTime();
-        if (!dragging && !reduceMotion) targetRY += 0.0016;
-        curRY += (targetRY - curRY) * 0.06;
-        curRX += (targetRX - curRX) * 0.06;
-        group.rotation.y = curRY;
-        group.rotation.x = curRX;
-        dust.rotation.y = t * 0.02;
-        var p = dust.geometry.attributes.position;
-        for (var i = 0; i < pCount; i++) {
-          var y = p.getY(i) + 0.0016;
-          if (y > 2.2) y = -2.2;
-          p.setY(i, y);
-        }
-        p.needsUpdate = true;
-        renderer.render(scene, camera);
-      }
-      tick();
-      window.addEventListener("resize", function(){
-        var nw = container.clientWidth, nh = container.clientHeight;
-        camera.aspect = nw / nh; camera.updateProjectionMatrix();
-        renderer.setSize(nw, nh);
-      });
-      if (fallback) fallback.style.display = "none";
-    } catch (err) {
-      showFallback("3D could not start on this device — the photos and EMI calculator still work.");
-    }
-  }
-  if (window.WebGLRenderingContext) {
-    import("three").then(function(THREE){ initThree(THREE); }).catch(function(){
-      showFallback("3D library did not load — check your connection and reload.");
-    });
-  } else {
-    showFallback("This device does not support WebGL — the photos and EMI calculator still work.");
-  }
 })();
 </script>
 </body>
