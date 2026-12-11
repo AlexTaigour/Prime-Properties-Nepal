@@ -147,7 +147,7 @@ h2{font-size:clamp(var(--fs-h3),4vw,var(--fs-h2));margin:0 0 13px}
 .sky-side .sky-thumbs{margin-top:0}
 .sky-stat b{display:block;font-family:var(--font-display);font-size:clamp(var(--fs-h3),4vw,var(--fs-h2));color:var(--primary-700);font-variant-numeric:tabular-nums}
 .sky-stat span{font-size:var(--fs-caption);color:var(--neutral-600)}
-.sky-scroll-hint{position:absolute;left:50%;bottom:21px;transform:translateX(-50%);z-index:5;display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--primary-700);font-size:var(--fs-micro);font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+.sky-scroll-hint{position:fixed;left:50%;bottom:21px;transform:translateX(-50%);z-index:5;display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--primary-700);font-size:var(--fs-micro);font-weight:700;letter-spacing:.22em;text-transform:uppercase}
 .sky-scroll-hint .chev{width:21px;height:21px;border-right:2px solid var(--primary-700);border-bottom:2px solid var(--primary-700);transform:rotate(45deg);animation:bob 1.8s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:rotate(45deg) translate(0,0)}50%{transform:rotate(45deg) translate(4px,4px)}}
 /* .hero-actions is kept: the final CTA still uses it */
@@ -384,7 +384,10 @@ section[id]{scroll-margin-top:84px}
   .sky-side{gap:21px}
 }
 @media (max-width:768px){
-  .sky-scroll-hint{display:none}
+  /* Scroll cue stays visible on mobile: fixed above the mobile action bar
+     (bar top sits ~65px above the viewport bottom: 13px offset + ~52px
+     bar height), so 78px leaves a 13px gap and never overlaps it. */
+  .sky-scroll-hint{bottom:78px}
   .emi-grid{grid-template-columns:1fr}
   .contact-grid{grid-template-columns:1fr}
   .nav-links{display:none}
@@ -410,6 +413,7 @@ section[id]{scroll-margin-top:84px}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}
+  .sky-scroll-hint{display:none}
 }
 </style>
 </head>
